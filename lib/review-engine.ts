@@ -171,8 +171,9 @@ export async function reviewResponse(
   exercise: DailyExercise,
   userResponse: string,
   profile: UserLearningProfile,
+  allowLLM = true,
 ): Promise<ExerciseReview> {
-  if (!isAvailable()) {
+  if (!allowLLM || !isAvailable()) {
     return reviewHeuristic(exercise, userResponse);
   }
 

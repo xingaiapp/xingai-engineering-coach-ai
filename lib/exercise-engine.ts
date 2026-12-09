@@ -43,11 +43,12 @@ function generateHeuristicExercise(profile: UserLearningProfile): DailyExercise 
 export async function generateExercise(
   profile: UserLearningProfile,
   _recentCategories: string[] = [],
+  allowLLM = true,
 ): Promise<DailyExercise> {
   const dayNumber = Math.max(1, profile.curriculumDay || 1);
   const curriculum = resolveCurriculumDay(dayNumber);
 
-  if (!isAvailable()) {
+  if (!allowLLM || !isAvailable()) {
     return generateHeuristicExercise(profile);
   }
 
