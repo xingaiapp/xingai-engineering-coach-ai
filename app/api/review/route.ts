@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { reviewResponse } from "../../../lib/review-engine";
+import { llmAllowed } from "../../../lib/llm-gate";
 import { recordDecision } from "../../../lib/decision-ledger";
 import { DEFAULT_PROFILE, type DailyExercise, type UserLearningProfile } from "../../../lib/types";
 
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const profile: UserLearningProfile = { ...DEFAULT_PROFILE, ...(body.profile ?? {}) };
   const sessionId: string = body.session_id ?? "anonymous";
 
-  const review = await reviewResponse(exercise, userResponse, profile);
+  const review = await reviewResponse(exercise, userResponse, profile, llmAllowed(request));
 
   // This review IS a Decision row — see docs/adr/001-decision-ledger-adoption.md.
   const decision = recordDecision(sessionId, {

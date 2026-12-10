@@ -4,6 +4,7 @@
   "private": true,
   "description": "Help non-native English-speaking engineers communicate like senior engineers and engineering managers.",
   "scripts": {
+    "test": "node --test lib/daily-limit.test.mjs",
     "dev": "next dev --port 3006",
     "build": "next build",
     "vercel-build": "next build",
